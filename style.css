@@ -730,7 +730,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* ---------- Projects ---------- */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 
@@ -1189,7 +1189,7 @@ a.bc-line:focus-visible {
 /* ---------- Projects scroll-pin (desktop only) ---------- */
 @media (min-width: 921px) {
   .projects-scroll {
-    height: 340vh;
+    height: 430vh;
     padding: 0 var(--gutter);
   }
 
@@ -1204,7 +1204,17 @@ a.bc-line:focus-visible {
   }
 
   .projects-scroll .section-subtitle {
-    margin-bottom: 40px;
+    margin-bottom: 28px;
+  }
+
+  /* Two rows of cards have to fit in one screen, so the cards are a little tighter here. */
+  #projects .project-card {
+    padding: 26px 34px;
+    gap: 12px;
+  }
+
+  #projects .project-desc {
+    font-size: 0.95rem;
   }
 
   .projects-sticky .section-inner {

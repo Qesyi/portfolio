@@ -29,11 +29,13 @@ if (marquee && track) {
 
   if (!section || cards.length === 0) return;
 
-  // Each card animates over its own [start, end] slice of scroll progress.
-  const REVEAL_WINDOWS = {
-    left:   { start: 0.05, end: 0.32 },
-    bottom: { start: 0.38, end: 0.65 },
-    right:  { start: 0.71, end: 0.98 },
+  // Each card animates over its own [start, end] slice of scroll progress: the cards take
+  // equal turns in the order they appear in the page, so adding a card needs no changes here.
+  const SLICE = 0.93 / cards.length;
+  const revealWindow = (card) => {
+    const i = cards.indexOf(card);
+    const start = 0.05 + i * SLICE;
+    return { start, end: start + SLICE * 0.85 };
   };
 
   const OFFSET_PX = 80;
@@ -45,8 +47,7 @@ if (marquee && track) {
 
   const applyCardStyle = (card, progress) => {
     const dir = card.dataset.dir;
-    const win = REVEAL_WINDOWS[dir];
-    if (!win) return;
+    const win = revealWindow(card);
 
     const span = win.end - win.start;
     const t = clamp01((progress - win.start) / span);
