@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>есть что есть | Ameer Aqasyah</title>
+<meta name="claude:search" content="есть что есть | Ameer Aqasyah. A portfolio website with pages for projects and playable toys such as 3D objects, a block coding robot and a swipe deck.">
+<meta name="description" content="Upload a photo of your ingredients. A YOLOv8 model I fine-tuned detects them and finds real recipes.">
+<meta property="og:title" content="есть что есть | Ameer Aqasyah"><meta property="og:description" content="Upload a photo of your ingredients. A YOLOv8 model I fine-tuned detects them and finds real recipes."><meta property="og:type" content="website"><meta property="og:url" content="https://ameeraqasyah.dev/recipes.html"><meta property="og:image" content="https://ameeraqasyah.dev/img/nomster.jpg">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="favicon-180.png">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="name" href="index.html">Ameer<span> Aqasyah</span></a><a href="index.html#work">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a><button id="theme" type="button">Dark</button></nav></header>
+<main id="main">
+
+<section><div class="wrap split"><div><p class="muted">есть что есть</p><h1>What can you cook?</h1><p class="lead">Upload a photo of your ingredients. A YOLOv8 model I fine-tuned detects them and finds real recipes.</p><ul class="tags"><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>YOLOv8</li></ul><div class="row"><a class="btn" href="https://github.com/Qesyi/final-year-project">Source code</a></div></div><div><div class="mac"><div class="lid"><div class="front"><img src="img/recipes.jpg" alt="есть что есть home page with a pizza and a Try It Now button"><i></i></div><div class="back"></div></div><div class="base"><b></b></div></div></div></div></section>
+<section class="tile"><div class="wrap split"><div><h2>Stock the counter.</h2><p class="lead">Pick ingredients, then detect. This is a simulation with drawn food and sample recipes, not the real model.</p></div><div class="card"><div class="row"><button type="button" data-food="Tomato">Tomato</button><button type="button" data-food="Egg">Egg</button><button type="button" data-food="Capsicum">Capsicum</button><button type="button" data-food="Onion">Onion</button><button type="button" data-food="Carrot">Carrot</button><button type="button" data-food="Cheese">Cheese</button></div><div class="counter" id="counter" style="margin:16px 0"></div><button type="button" class="primary" id="detect">Detect ingredients</button><p id="recipes" role="status"></p></div></div></section>
+<section><div class="wrap"><h2>Under the hood.</h2><p class="muted">Tap each step.</p><div class="flow"><div class="row"><button type="button" aria-pressed="true" data-info="Two datasets merged into about 44,000 training images across 120 ingredient classes.">1. Data</button><button type="button" aria-pressed="false" data-info="YOLOv8m, fine-tuned on my own GPU.">2. Train</button><button type="button" aria-pressed="false" data-info="91.4% mAP50 on the dataset’s held-out split. Real kitchen photos will vary.">3. Score</button><button type="button" aria-pressed="false" data-info="Fix any tags by hand, then the Spoonacular API returns recipes.">4. Cook</button></div><output class="lead" style="display:block;margin-top:24px;min-height:4.5em" aria-live="polite">Two datasets merged into about 44,000 training images across 120 ingredient classes.</output></div></div></section>
+<section class="tile center"><h2>Next project.</h2><div class="row"><a class="btn primary" href="chat.html">BorakApaNi?!</a><a class="btn" href="index.html#work">All work</a></div></section>
+</main>
+<footer>Built by Ameer Aqasyah, 2026.</footer>
+<script src="assets/common.js"></script><script src="assets/projects.js"></script>
+</body></html>

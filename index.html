@@ -1,264 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ameer Aqasyah</title>
-<meta name="description" content="Portfolio of Ameer Aqasyah, a front-end leaning software engineer.">
-<meta name="google-site-verification" content="8zTTYFQbOao2-iyw8sO6nWXC99sdxqal1s-rDSEFwT0" />
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
-<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ameer Aqasyah, Software Engineer</title>
+<meta name="claude:search" content="Ameer Aqasyah, Software Engineer. A portfolio website with pages for projects and playable toys such as 3D objects, a block coding robot and a swipe deck.">
+<meta name="description" content="Software engineer who builds web apps end to end. Play with my projects.">
+<meta property="og:title" content="Ameer Aqasyah, Software Engineer"><meta property="og:description" content="Software engineer who builds web apps end to end. Play with my projects."><meta property="og:type" content="website"><meta property="og:url" content="https://ameeraqasyah.dev/"><meta property="og:image" content="https://ameeraqasyah.dev/img/nomster.jpg">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="favicon-180.png"><meta name="google-site-verification" content="8zTTYFQbOao2-iyw8sO6nWXC99sdxqal1s-rDSEFwT0">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="name" href="index.html">Ameer<span> Aqasyah</span></a><a href="index.html#work">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a><button id="theme" type="button">Dark</button></nav></header>
+<main id="main">
 
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-<header class="site-header">
-  <nav class="site-nav" aria-label="Main">
-    <a class="logo" href="#hero">Ameer Aqasyah</a>
-    <ul>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
-  </nav>
-</header>
-
-<main>
-
-  <section class="hero" id="hero">
-    <div class="hero-content reveal">
-      <p class="eyebrow">Software Engineer</p>
-      <h1 class="hero-name">Ameer Aqasyah</h1>
-      <p class="hero-role">Front-end leaning, backend capable — I build and ship real products end to end.</p>
-
-      <div class="hero-marquee" aria-label="Skills and tools">
-        <div class="marquee-track">
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Python</span>
-          <span class="tag">React</span>
-          <span class="tag">Tailwind CSS</span>
-          <span class="tag">Java</span>
-          <span class="tag">Flask</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag" aria-hidden="true">HTML</span>
-          <span class="tag" aria-hidden="true">CSS</span>
-          <span class="tag" aria-hidden="true">JavaScript</span>
-          <span class="tag" aria-hidden="true">TypeScript</span>
-          <span class="tag" aria-hidden="true">Python</span>
-          <span class="tag" aria-hidden="true">React</span>
-          <span class="tag" aria-hidden="true">Tailwind CSS</span>
-          <span class="tag" aria-hidden="true">Java</span>
-          <span class="tag" aria-hidden="true">Flask</span>
-          <span class="tag" aria-hidden="true">PostgreSQL</span>
-        </div>
-      </div>
-
-      <p class="hero-edu">Bachelor of Software Engineering · Moscow Aviation Institute · 2022–2026</p>
-
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View projects</a>
-        <a href="#contact" class="btn-link">Get in touch <span class="chevron" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-
-    <a href="#journey" class="scroll-indicator" aria-label="Scroll to explore">
-      <span class="scroll-indicator-text">scroll to explore</span>
-      <span class="scroll-indicator-arrows" aria-hidden="true">
-        <span class="arrow"></span>
-        <span class="arrow"></span>
-      </span>
-    </a>
-  </section>
-
-  <section class="section" id="journey">
-    <div class="section-inner">
-      <h2 class="section-title reveal">My journey</h2>
-      <p class="section-subtitle reveal">From discovering programming to where I am now.</p>
-
-      <ol class="timeline">
-          <li class="timeline-entry reveal-mid">
-          <article class="timeline-card">
-            <p class="timeline-year">2026 — Present</p>
-            <h3 class="timeline-title">Educator &amp; Program Developer</h3>
-            <p class="timeline-org">Lumina AI School, Ipoh</p>
-            <p class="timeline-desc">Teaching coding and robotics to students aged 6–17 across Pictoblox, Blockly, Python, C++ and Java, plus adult classes on AI-assisted work and no-code tools. Designed the school's Java curriculum and built gamified courses ahead of the first student cohort.</p>
-          </article>
-        </li>
-          <li class="timeline-entry reveal-mid">
-          <article class="timeline-card">
-            <p class="timeline-year">2026</p>
-            <h3 class="timeline-title">Graduated — Software Engineering</h3>
-            <p class="timeline-org">Moscow Aviation Institute · CGPA 4.2/5</p>
-            <p class="timeline-desc">Successfully completed my Bachelor's degree. Built plenty of "okay" projects along the way (a few still unfinished), and if nothing else, thoroughly mastered the art of talking to a computer.</p>
-          </article>
-        </li>
-          <li class="timeline-entry reveal-mid">
-          <article class="timeline-card">
-            <p class="timeline-year">2021 — 2022</p>
-            <h3 class="timeline-title">Began the journey to Russia</h3>
-            <p class="timeline-org">University Kuala Lumpur (MIAT)</p>
-            <p class="timeline-desc">Awarded a scholarship to study Software Engineering in Russia. Spent a year on the Pre-Russian Programme in Malaysia preparing for it, then continued on to Moscow Aviation Institute — where the real learning happened: the do's and don'ts, sleepless nights fixing bugs, and side projects outside the curriculum just to keep sharpening the craft.</p>
-          </article>
-        </li>
-          <li class="timeline-entry reveal-mid">
-          <article class="timeline-card">
-            <p class="timeline-year">2019 — 2020</p>
-            <h3 class="timeline-title">Set my sights on SPM</h3>
-            <p class="timeline-org">MRSM Pasir Salak</p>
-            <p class="timeline-desc">Changed schools with one focus: ace SPM — and it paid off with 9A's, opening the door to a scholarship abroad. Alongside schoolwork, I also picked up my first language, C++, teaching myself through YouTube tutorials and small side projects.</p>
-          </article>
-        </li>
-        <li class="timeline-entry reveal-mid">
-          <article class="timeline-card">
-            <p class="timeline-year">2016 — 2018</p>
-            <h3 class="timeline-title">Discovered programming</h3>
-            <p class="timeline-org">MRSM Lenggong</p>
-            <p class="timeline-desc">At 15, a summer camp introduced me to Arduino — building a Bluetooth-controlled RC car from scratch. That spark of "I want to build things like this" became the goal. My PT3 results (8A's, 2B's) fell just short of perfect, but the direction was set.</p>
-          </article>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section projects-scroll" id="projects">
-    <div class="projects-sticky">
-      <div class="section-inner">
-        <h2 class="section-title reveal">Projects</h2>
-        <p class="section-subtitle reveal">A collection of my recent work and side projects.</p>
-
-
-        <div class="project-grid">
-
-          <article class="project-card reveal" data-dir="left">
-            <div class="project-card-top">
-              <span class="project-index">01</span>
-              <div class="project-links">
-                <a href="https://github.com/Qesyi/ban-chat" class="project-link" aria-label="View code on GitHub" target="_blank" rel="noopener">code</a>
-              </div>
-            </div>
-            <h3 class="project-title">BorakApaNi?! — real-time chat app</h3>
-            <p class="project-desc">WhatsApp-style chat with groups, DMs, reactions and secret messages hidden from chosen members, enforced on the server. Load-tested with 1,600 simultaneous users and zero lost messages. Deployment in progress.</p>
-            <ul class="tag-list tag-list-sm">
-              <li class="tag">TypeScript</li>
-              <li class="tag">WebSockets</li>
-              <li class="tag">Redis</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal" data-dir="right">
-            <div class="project-card-top">
-              <span class="project-index">02</span>
-              <div class="project-links">
-                <a href="https://github.com/Qesyi/nomster" class="project-link" aria-label="View code on GitHub" target="_blank" rel="noopener">code</a>
-                <a href="https://nomster.ameeraqasyah.dev/" class="project-link" aria-label="View live demo" target="_blank" rel="noopener">live</a>
-              </div>
-            </div>
-            <h3 class="project-title">Nomster — real-time restaurant swipe-match</h3>
-            <p class="project-desc">Two-phone app for deciding where to eat — swipe a shared deck of nearby restaurants, get a live match the instant you both say yes.</p>
-            <ul class="tag-list tag-list-sm">
-              <li class="tag">React</li>
-              <li class="tag">TypeScript</li>
-              <li class="tag">Supabase</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal" data-dir="bottom">
-            <div class="project-card-top">
-              <span class="project-index">03</span>
-              <div class="project-links">
-                <a href="https://github.com/Qesyi/fyp" class="project-link" aria-label="View code on GitHub" target="_blank" rel="noopener">code</a>
-              </div>
-            </div>
-            <h3 class="project-title">есть что есть — AI recipe finder</h3>
-            <p class="project-desc">Upload a photo of your ingredients and a YOLOv8 model I fine-tuned myself (91.4% mAP50) detects what's there, then pulls real recipes for what you can actually cook.</p>
-            <ul class="tag-list tag-list-sm">
-              <li class="tag">Python</li>
-              <li class="tag">Flask</li>
-              <li class="tag">YOLOv8</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal" data-dir="bottom">
-            <div class="project-card-top">
-              <span class="project-index">04</span>
-              <div class="project-links">
-                <a href="https://javamasta.vercel.app/" class="project-link" aria-label="View live demo" target="_blank" rel="noopener">live</a>
-              </div>
-            </div>
-            <h3 class="project-title">Java Architect — gamified Java learning platform</h3>
-            <p class="project-desc">A React app with 40 Java lessons for school students — XP, stars and sticker rewards, separate student and teacher views, with progress synced to Google Sheets through a Google Apps Script backend.</p>
-            <ul class="tag-list tag-list-sm">
-              <li class="tag">React</li>
-              <li class="tag">Google Apps Script</li>
-              <li class="tag">Google Sheets</li>
-            </ul>
-          </article>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="contact">
-    <div class="contact-center">
-      <div class="section-inner">
-        <div class="contact-grid reveal">
-          <div class="contact-panel">
-            <span class="eyebrow">Contact</span>
-            <h3 class="contact-heading">Let's connect.</h3>
-            <p class="contact-lead">Reach out, or find me elsewhere online.</p>
-
-            <div class="contact-row">
-              <a href="resume.pdf" download class="btn btn-primary">Download resume</a>
-              <a href="mailto:ameer.aqasyah19@gmail.com" class="contact-email-text">ameer.aqasyah19@gmail.com</a>
-            </div>
-          </div>
-
-          <div class="contact-card-col">
-            <div class="card-stage" id="card-stage">
-              <div class="bizcard" id="bizcard" role="button" tabindex="0" aria-label="Business card for Ameer Aqasyah. Press Enter to flip it over; tab to a link on the back to open it.">
-                <span class="bc bc-front">
-                  <small>Software Engineer</small>
-                  <span>
-                    <span class="bc-name">Ameer Aqasyah</span>
-                    <span class="bc-line">ameer.aqasyah19@gmail.com</span>
-                  </span>
-                </span>
-                <span class="bc bc-back">
-                  <small>Elsewhere</small>
-                  <span class="bc-links">
-                    <a class="bc-line" href="https://github.com/Qesyi" target="_blank" rel="noopener noreferrer">GitHub &middot; Qesyi</a>
-                    <a class="bc-line" href="https://www.linkedin.com/in/ameer-aqasyah" target="_blank" rel="noopener noreferrer">LinkedIn &middot; Ameer Aqasyah</a>
-                    <a class="bc-line" href="https://www.instagram.com/ameerxqasyah/" target="_blank" rel="noopener noreferrer">Instagram &middot; @ameerxqasyah</a>
-                  </span>
-                </span>
-              </div>
-            </div>
-            <p class="card-hint" aria-hidden="true">Tilt it, click to flip</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <footer class="site-footer">
-      <p>Built by Ameer Aqasyah 2026.</p>
-    </footer>
-  </section>
-
+<section class="center" style="padding-top:56px"><div class="wrap">
+<h1>Ameer Aqasyah.</h1><p class="lead">Software engineer. I build web apps end to end.</p>
+<div class="row"><a class="btn primary" href="#work">View project</a><a class="btn" href="https://ameeraqasyah.dev/resume.pdf">Download résumé</a></div>
+<canvas class="three" id="desk" tabindex="0" role="img" aria-label="3D laptop on a desk with a mug and a toy car. It turns as you move the mouse, or with the left and right arrow keys."></canvas>
+<p class="muted small"><span class="mouse">Move your mouse and the desk turns with it. Arrow keys work too.</span><span class="touch">Go on, close the laptop.</span></p><button type="button" id="lid">Close the laptop</button></div></section>
+<section class="tile" id="work"><div class="wrap"><h2 class="center">Open my apps.</h2><p class="lead center" style="margin-inline:auto">Four projects on one phone. Tap one to try it.</p><div class="shelf"><div class="device iphone" id="device"><div class="screen"><div class="status" aria-hidden="true"><b>9:41</b><i class="island"></i><span><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="currentColor"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><rect x="24" y="4" width="2" height="5" rx="1" opacity=".4"/></svg></span></div><div class="homescreen" id="homescreen"><div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="widgets"><a href="about.html"><span class="wcard wtext"><small>NOW TEACHING</small><b>Lumina AI School</b><span>Ipoh</span></span>Teaching</a><a href="about.html"><span class="wcard"><img src="img/me-mountain.jpg" alt=""></span>Photos</a></div><div class="icons"><button type="button" class="appbtn" data-app="chat" aria-label="BAN: open BorakApaNi?!"><span class="ico" style="background:linear-gradient(#64d2ff,#0a6cff)" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="none" d="M24 10c-9 0-16 5.6-16 12.5 0 4 2.3 7.4 6 9.700L12 40l9-5.200c1 .1 2 .200 3 .200 9 0 16-5.600 16-12.500S33 10 24 10z"/></svg></span><span aria-hidden="true">BAN</span></button><button type="button" class="appbtn" data-app="hands" aria-label="Hands of Doom: open Hands of Doom"><span class="ico" style="background:linear-gradient(#ff8a3d,#5b21b6)" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V14a2.5 2.5 0 015 0v9V10a2.5 2.5 0 015 0v13V12a2.5 2.5 0 015 0v13V17a2.5 2.5 0 015 0v12c0 7-5 11-11 11-5 0-8-2-11-7l-4-7c-1.5-3 2-5 4-2.500z"/></svg></span><span aria-hidden="true">Hands of Doom</span></button><button type="button" class="appbtn" data-app="nomster" aria-label="Nomster: open Nomster"><img class="ico" src="img/nomster-icon.png" alt=""><span aria-hidden="true">Nomster</span></button><button type="button" class="appbtn" data-app="recipes" aria-label="ЕстьЧтоЕсть: open есть что есть"><span class="ico" style="background:linear-gradient(#5be37d,#0f8f3c)" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17v-6a2 2 0 012-2h6M31 9h6a2 2 0 012 2v6M39 31v6a2 2 0 01-2 2h-6M17 39h-6a2 2 0 01-2-2v-6"/><circle cx="24" cy="27" r="8" fill="#ff453a" stroke="none"/><path d="M24 19c0-4 2-5 5-5"/></svg></span><span aria-hidden="true">ЕстьЧтоЕсть</span></button></div><span class="pill" aria-hidden="true">⌕ Search</span><div class="dock"><a href="mailto:ameer.aqasyah19@gmail.com" aria-label="Email"><span class="ico" style="background:linear-gradient(#5ac8fa,#1877f2)" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="13" width="30" height="22" rx="4"/><path d="M11 16l13 10 13-10"/></svg></span></a><a href="https://github.com/Qesyi" aria-label="GitHub"><span class="ico" style="background:linear-gradient(#4a4a50,#111)" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 16l-8 8 8 8M31 16l8 8-8 8M27 12l-6 24"/></svg></span></a><a href="https://www.linkedin.com/in/ameer-aqasyah" aria-label="LinkedIn"><span class="ico" style="background:linear-gradient(#3aa0e8,#0a5ea8)" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="6.500"/><path d="M12 37c1-7 6-10 12-10s11 3 12 10"/></svg></span></a><a href="https://ameeraqasyah.dev/resume.pdf" aria-label="Résumé"><span class="ico" style="background:linear-gradient(#b9bec8,#6b7280)" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h14l8 8v24H14zM28 8v8h8M19 24h12M19 30h12"/></svg></span></a></div></div><div class="app" id="app-chat" role="region" aria-label="BorakApaNi?!" inert><div class="appbar"><button type="button" class="close">‹ Home</button><a href="chat.html">Full story</a></div><h3>BorakApaNi?!</h3><p class="small muted">Hide a message from someone, then switch to their view. Made-up friends.</p><div class="row"><button type="button" data-view="You" aria-pressed="true">You</button><button type="button" data-view="Aina" aria-pressed="false">Aina</button><button type="button" data-view="Ben" aria-pressed="false">Ben</button></div><div id="msgs"></div><p class="small muted" id="seen" role="status"></p><p id="nudge"><b>Now tap Ben 👀</b></p><form id="send"><label for="text">Message</label><input type="text" id="text" maxlength="120" autocomplete="off"><fieldset><legend>Hide from</legend><label><input type="checkbox" name="hide" value="Aina"> Aina</label> &nbsp; <label><input type="checkbox" name="hide" value="Ben"> Ben</label></fieldset><button class="primary">Send</button></form></div><div class="app" id="app-hands" role="region" aria-label="Hands of Doom" inert><div class="appbar"><button type="button" class="close">‹ Home</button><a href="hands.html">Full story</a></div><h3>Hands of Doom</h3><p class="small muted">Drag across the building to slice it. A mini version, no webcam needed.</p><canvas id="slice" width="600" height="450" role="img" aria-label="A brick building. Drag across it to slice it, or use the buttons."></canvas><div class="row" style="justify-content:center"><button type="button" class="primary" id="slicebtn">Slice</button><button type="button" id="rebuild">Rebuild</button></div><p id="doom" role="status" class="center"></p></div><div class="app" id="app-nomster" role="region" aria-label="Nomster" inert><div class="appbar"><button type="button" class="close">‹ Home</button><a href="nomster.html">Full story</a></div><h3>Nomster</h3><p class="small muted">Drag or tap. Restaurants and partner are pretend.</p><div class="deck" id="deck"></div><div class="row" style="justify-content:center"><button type="button" id="no">Pass</button><button type="button" class="primary" id="yes">Yes please</button><button type="button" id="again">Start again</button></div><p id="match" role="status" class="center"></p></div><div class="app" id="app-recipes" role="region" aria-label="есть что есть" inert><div class="appbar"><button type="button" class="close">‹ Home</button><a href="recipes.html">Full story</a></div><h3>есть что есть</h3><p class="small muted">A simulation with drawn food, not the real model.</p><div class="row"><button type="button" data-food="Tomato">Tomato</button><button type="button" data-food="Egg">Egg</button><button type="button" data-food="Capsicum">Capsicum</button><button type="button" data-food="Onion">Onion</button><button type="button" data-food="Carrot">Carrot</button><button type="button" data-food="Cheese">Cheese</button></div><div class="counter" id="counter" style="margin:16px 0"></div><button type="button" class="primary" id="detect">Detect ingredients</button><p id="recipes" role="status"></p></div><span class="homebar"></span></div></div></div><ul class="projlist"><li><a href="chat.html">BorakApaNi?!</a><span class="muted">Real-time chat with secret messages.</span></li><li><a href="hands.html">Hands of Doom</a><span class="muted">Destroy a town with your bare hands, through your webcam.</span></li><li><a href="nomster.html">Nomster</a><span class="muted">Swipe restaurants together until you both say yes.</span></li><li><a href="recipes.html">есть что есть</a><span class="muted">Photograph your ingredients, get recipes.</span></li></ul></div></section>
+<section id="now"><div class="wrap split"><div><h2>Now teaching.</h2><p class="lead">Educator &amp; Program Developer at Lumina AI School, Ipoh.</p>
+<p>I teach coding and robotics to students aged 6–17 in Pictoblox, Blockly, Python, C++ and Java, and run adult classes on AI-assisted work and no-code tools. I designed the school's Java curriculum.</p></div>
+<div class="card"><h3>Your first lesson</h3><p class="muted">Stack blocks to drive the robot to the star.</p><div class="board" id="board" aria-hidden="true"></div><div class="program" id="program" aria-live="polite"></div>
+<div class="row"><button type="button" data-cmd="Forward">Forward</button><button type="button" data-cmd="Turn left">Turn left</button><button type="button" data-cmd="Turn right">Turn right</button></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="run">Run</button><button type="button" id="clear">Clear</button></div><p class="small muted">The robot starts bottom left, facing up. The star is top right.</p><p id="botsay" role="status"></p></div></div></section>
+<section class="tile center" id="skills"><div class="wrap"><h2>My toolbox.</h2><p class="lead">Tap a block to knock it around.</p>
+<canvas class="three" id="blocks" role="img" aria-label="Floating 3D blocks, one for each skill listed below"></canvas><button type="button" id="shake">Shake the box</button>
+<p>HTML, CSS, JavaScript, TypeScript, Python, Java, React, Tailwind CSS, Vite, Three.js, Flask, Node.js, Fastify, PostgreSQL, Redis, Supabase, Docker.</p></div></section>
+<section class="center" id="contact"><div class="wrap"><h2>Let's talk.</h2><p class="lead"><span class="mouse">Tilt my card. Click to flip it.</span><span class="touch">Tap my card to flip it.</span></p>
+<div class="bizwrap"><div class="biz" id="biz"><div class="face front"><span>Software Engineer</span><div><h3>Ameer Aqasyah</h3><span>ameer.aqasyah19@gmail.com</span></div></div>
+<div class="face back"><a href="https://github.com/Qesyi">GitHub: Qesyi</a><a href="https://www.linkedin.com/in/ameer-aqasyah">LinkedIn: Ameer Aqasyah</a><a href="https://www.instagram.com/ameerxqasyah/">Instagram: @ameerxqasyah</a></div></div></div>
+<div class="row"><button type="button" id="flip" aria-pressed="false">Flip card</button><a class="btn primary" href="mailto:ameer.aqasyah19@gmail.com">Email me</a><a class="btn" href="https://ameeraqasyah.dev/resume.pdf">Résumé</a></div></div></section>
 </main>
-
-<script src="script.js?v=17"></script>
-</body>
-</html>
+<footer>Built by Ameer Aqasyah, 2026.</footer>
+<script src="assets/common.js"></script><script src="assets/home.js"></script><script src="assets/projects.js"></script><script src="assets/shelf.js"></script><script type="module" src="assets/home3d.js"></script>
+</body></html>
