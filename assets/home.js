@@ -10,7 +10,7 @@ $('#clear').onclick=()=>{if(running)return;cmds=[];draw();reset();say.textConten
 $('#run').onclick=async()=>{if(running||!cmds.length)return;running=true;reset();say.textContent='Running…';
  for(let i=0;i<cmds.length;i++){$$('.blk',prog).forEach((s,j)=>s.classList.toggle('on',i===j));await new Promise(r=>setTimeout(r,350));
   if(cmds[i]==='Turn left'){d=(d+3)%4;turn-=90}else if(cmds[i]==='Turn right'){d=(d+1)%4;turn+=90}else{x=Math.max(0,Math.min(4,x+[0,1,0,-1][d]));y=Math.max(0,Math.min(4,y+[-1,0,1,0][d]))}place()}
- running=false;say.textContent=(x===4&&y===0)?'You reached the star. Class dismissed!':'Not at the star yet. Change your blocks and run again.'};
+ running=false;if(x===4&&y===0)confetti(board);say.textContent=(x===4&&y===0)?'You reached the star. Class dismissed!':'Not at the star yet. Change your blocks and run again.'};
 reset();draw();
 /* business card */
 const biz=$('#biz'),flip=$('#flip');let flipped=false,rx=0,ry=0;

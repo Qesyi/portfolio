@@ -9,8 +9,9 @@ TOYS['hands']='<canvas id="slice" width="600" height="450" role="img" aria-label
 def page(file,title,desc,body,scripts='',three=False):
     imap='<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>' if three else ''
     verify='<meta name="google-site-verification" content="8zTTYFQbOao2-iyw8sO6nWXC99sdxqal1s-rDSEFwT0">' if file=='index.html' else ''
+    label={'index.html':'Home','about.html':'About'}.get(file,title.split(' | ')[0])
     open(file,'w',encoding='utf-8',newline='\n').write(f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="{label}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
@@ -19,7 +20,7 @@ def page(file,title,desc,body,scripts='',three=False):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{'' if file=='index.html' else file}"><meta property="og:image" content="{SITE}/img/nomster.jpg">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="favicon-180.png">{verify}
 <script>try{{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){{}}</script>
-<link rel="stylesheet" href="assets/style.css">{imap}
+<link rel="stylesheet" href="assets/style.css"><script src="assets/intro.js"></script>{imap}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -76,12 +77,13 @@ page('about.html','About Ameer Aqasyah','From an Arduino RC car to Moscow to tea
 <section class="center"><div class="wrap"><h2>Three languages.</h2><div id="langs"><p class="hello" id="hello">Hello</p><p class="muted" id="lang">English, full professional</p><button type="button" id="greet">Say it another way</button></div></div></section>''',
 '<script src="assets/pile.js"></script><script type="module" src="assets/about.js"></script>',True)
 
-def flow(steps): return '<div class="flow"><div class="row">'+''.join(f'<button type="button" aria-pressed="{str(i==0).lower()}" data-info="{d}">{i+1}. {n}</button>' for i,(n,d) in enumerate(steps))+f'</div><output class="lead" style="display:block;margin-top:24px;min-height:4.5em" aria-live="polite">{steps[0][1]}</output></div>'
-def project(file,name,h,lead,visual,links,toyh,toy,how,t,nxt):
+def flow(steps): return f'<div class="flow" style="--n:{len(steps)}"><div class="steps"><i class="line" aria-hidden="true"><i></i></i>'+''.join(f'<button type="button" class="{"done" if i==0 else ""}" aria-pressed="{str(i==0).lower()}" data-info="{d}"><b>{i+1}</b><span>{n}</span></button>' for i,(n,d) in enumerate(steps))+f'</div><output class="lead" style="display:block;margin-top:24px;min-height:4.5em" aria-live="polite">{steps[0][1]}</output></div>'
+def numbers(stats): return '<dl class="stats">'+''.join(f'<div><dt>{l}</dt><dd data-count="{v}" data-dp="{dp}" data-suffix="{x}">{v:,.{dp}f}{x}</dd></div>' for v,dp,x,l in stats)+'</dl>' if stats else ''
+def project(file,name,h,lead,visual,links,toyh,toy,how,t,nxt,stats=()):
     page(file,f'{name} | Ameer Aqasyah',lead,f'''
-<section><div class="wrap split"><div><p class="muted">{name}</p><h1>{h}</h1><p class="lead">{lead}</p>{tags(t)}<div class="row">{links}</div></div><div>{visual}</div></div></section>
+<section class="proj"><div class="wrap split"><div><p class="muted">{name}</p><h1>{h}</h1><p class="lead">{lead}</p>{tags(t)}<div class="row">{links}</div></div><div>{visual}</div></div></section>
 <section class="tile"><div class="wrap split"><div><h2>{toyh[0]}</h2><p class="lead">{toyh[1]}</p></div><div class="card">{toy}</div></div></section>
-<section><div class="wrap"><h2>Under the hood.</h2><p class="muted">Tap each step.</p>{flow(how)}</div></section>
+<section><div class="wrap"><h2>Under the hood.</h2>{numbers(stats)}<p class="muted">Tap each step.</p>{flow(how)}</div></section>
 <section class="tile center"><h2>Next project.</h2><div class="row"><a class="btn primary" href="{nxt[0]}">{nxt[1]}</a><a class="btn" href="index.html#work">All work</a></div></section>''','<script src="assets/projects.js"></script>')
 def phone(src,alt): return f'<div class="iphone drift"><div class="screen">{BAR}<img src="{src}" alt="{alt}"><span class="homebar"></span></div></div>'
 def mac(src,alt): return f'<div class="mac"><div class="lid"><div class="front"><img src="{src}" alt="{alt}"><i></i></div><div class="back"></div></div><div class="base"><b></b></div></div>'
@@ -89,7 +91,7 @@ def src(r): return f'<a class="btn" href="https://github.com/Qesyi/{r}">Source c
 project('chat.html','BorakApaNi?!','Say it to some. Not all.','Real-time group chat where a message can be hidden from chosen members, enforced on the server. Load-tested on one laptop with 1,600 simultaneous users and no lost messages. Deployment in progress.',
  phone('img/chat.png','Chat screen with a group conversation'),src('ban-chat'),('Send a secret.','Hide a message from someone, then look through their eyes. A browser-only demo with made-up friends.'),
  TOYS['chat'],
- [('Send','The browser sends your message over one WebSocket.'),('Check','The server validates it and checks you are still a member of the room.'),('Save','It is saved to PostgreSQL first.'),('Fan out','Redis passes it to every server, which delivers it only to people allowed to see it.')],['TypeScript','React','WebSockets','Redis','PostgreSQL'],('hands.html','Hands of Doom'))
+ [('Send','The browser sends your message over one WebSocket.'),('Check','The server validates it and checks you are still a member of the room.'),('Save','It is saved to PostgreSQL first.'),('Fan out','Redis passes it to every server, which delivers it only to people allowed to see it.')],['TypeScript','React','WebSockets','Redis','PostgreSQL'],('hands.html','Hands of Doom'),stats=[(1600,0,'','users in a load test'),(0,0,'','messages lost')])
 project('hands.html','Hands of Doom','Wreck a town. Bare hands.','A browser game you control with your webcam. Hand signs cast spells, and buildings collapse with real physics.',
  mac('img/hands.jpg','Hands of Doom home screen with a sunset city and a Play now button'),'<a class="btn primary" href="https://handsofdoom.ameeraqasyah.dev/">Play the game</a>'+src('handsofdoom'),('Slice it.','Drag across the building, or press Slice. A mini version in 2D: no webcam, no hand tracking.'),
  TOYS['hands'],
@@ -101,4 +103,4 @@ project('nomster.html','Nomster','Dinner, decided.','Two phones, one deck of nea
 project('recipes.html','Есть Что Есть','What can you cook?','Upload a photo of your ingredients. A YOLOv8 model I fine-tuned detects them and finds real recipes.',
  mac('img/recipes.jpg','Есть Что Есть home page with a pizza and a Try It Now button'),src('final-year-project'),('Stock the counter.','Pick ingredients, then detect. This is a simulation with drawn food and sample recipes, not the real model.'),
  TOYS['recipes'],
- [('Data','Two datasets merged into about 44,000 training images across 120 ingredient classes.'),('Train','YOLOv8m, fine-tuned on my own GPU.'),('Score','91.4% mAP50 on the dataset’s held-out split. Real kitchen photos will vary.'),('Cook','Fix any tags by hand, then the Spoonacular API returns recipes.')],['Python','Flask','PostgreSQL','YOLOv8'],('chat.html','BorakApaNi?!'))
+ [('Data','Two datasets merged into about 44,000 training images across 120 ingredient classes.'),('Train','YOLOv8m, fine-tuned on my own GPU.'),('Score','91.4% mAP50 on the dataset’s held-out split. Real kitchen photos will vary.'),('Cook','Fix any tags by hand, then the Spoonacular API returns recipes.')],['Python','Flask','PostgreSQL','YOLOv8'],('chat.html','BorakApaNi?!'),stats=[(91.4,1,'%','mAP50 score'),(44000,0,'','training images'),(120,0,'','ingredient classes')])
