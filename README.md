@@ -17,7 +17,7 @@ Front-end leaning, back-end capable. I build and ship products end to end.
 | **BorakApaNi?!** | Real-time chat with server-enforced secret messages, load-tested on one laptop with 1,600 simultaneous users and no lost messages. TypeScript, React, WebSockets, Redis, PostgreSQL | [Code](https://github.com/Qesyi/ban-chat) |
 | **Hands of Doom** | Browser game controlled by hand signs through a webcam, with real physics. JavaScript, Three.js, Rapier, MediaPipe | [Play](https://handsofdoom.ameeraqasyah.dev) · [Code](https://github.com/Qesyi/handsofdoom) |
 | **Nomster** | Two phones swipe on nearby restaurants and get a live match. React, TypeScript, Supabase | [Try it](https://nomster.ameeraqasyah.dev) · [Code](https://github.com/Qesyi/nomster) |
-| **есть что есть** | Recipes from a photo of your ingredients, using a YOLOv8 model I fine-tuned (91.4% mAP50 on the validation set). Python, Flask | [Code](https://github.com/Qesyi/final-year-project) |
+| **Есть Что Есть** | Recipes from a photo of your ingredients, using a YOLOv8 model I fine-tuned (91.4% mAP50 on the validation set). Python, Flask | [Code](https://github.com/Qesyi/final-year-project) |
 
 ## Two minutes on the site
 

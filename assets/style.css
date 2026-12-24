@@ -191,3 +191,10 @@ fieldset label{display:inline-flex;align-items:center;gap:6px;min-height:44px;mi
 /* journey text is longer: reserve room for it, the car view takes what is left */
 .stop{min-height:208px}.stop .place{color:var(--muted);font-size:14px;margin:0 0 6px}
 @media(max-width:600px){.stop{min-height:270px}.stop h3{font-size:18px}.stop .story{font-size:14.5px;line-height:1.45}.pin{padding-top:14px}}
+/* business card: only the words are links, not the whole row */
+.face.back a{align-self:flex-start}
+/* dock: name each icon on mouse hover or keyboard focus */
+.dock a{position:relative}
+.dock a::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 20px);left:50%;translate:-50% 4px;padding:5px 10px;border-radius:9px;background:var(--text);color:var(--bg);font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,translate .15s}
+@media(hover:hover){.dock a:hover::after{opacity:1;translate:-50% 0}}
+.dock a:focus-visible::after{opacity:1;translate:-50% 0}
