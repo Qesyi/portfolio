@@ -37,7 +37,7 @@ button:disabled{opacity:.45;cursor:default}
 .work .shot img{width:230px;height:auto;align-self:flex-start}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:16px 0}
 .tags li{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
-canvas#desk,canvas#blocks{cursor:default}
+canvas#blocks{cursor:default}
 canvas.three{display:block;width:100%;height:min(56vh,480px);touch-action:pan-y;cursor:grab}
 .drift{will-change:transform}
 footer{padding:32px 20px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted)}
@@ -162,8 +162,6 @@ details{margin-top:24px}summary{cursor:pointer;color:var(--accent);padding:10px}
 .dock a{width:60px;max-width:80%}.dock .ico{width:100%}
 #device .screen:not(:has(.app.open)) .status{color:var(--text)}
 #device .screen:not(:has(.app.open)) .homebar{background:var(--text)}
-/* dark hero: fade the glow out before the canvas edge */
-:root[data-theme=dark] #desk{-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 55%,#000 60%,#0000 82%);mask-image:radial-gradient(ellipse 62% 62% at 50% 55%,#000 60%,#0000 82%)}
 #slice{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;touch-action:none;cursor:crosshair;margin-bottom:12px}
 /* laptop for landscape screenshots */
 .mac{width:100%;max-width:560px;margin:0 auto;perspective:1400px;perspective-origin:50% 100%}
@@ -238,3 +236,48 @@ header{view-transition-name:top}
 .booting header,.booting .proj{view-transition-name:none}
 .intro{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
 [data-theme=dark] .iscreen{box-shadow:0 0 60px #409cff59,inset 0 0 40px #409cff33}
+/* photo hero */
+@font-face{font-family:InterHero;font-weight:900;font-display:swap;src:url(inter-900.woff2) format("woff2")}
+.photohero{--H:max(147vw,145vh);--W:calc(var(--H)*.75);--headY:21vh;--fs:min(25vw,36vh);--fs2:calc(var(--fs)*.87);--a:max(6vh,calc(58px - var(--fs)*.1));--b:63vh;--mx:0;--my:0;
+ position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100svh;min-height:360px;margin-top:calc(-1*var(--head,57px));padding:0;background:#1c2a1d;color:#fff}
+.stage{position:absolute;width:var(--W);height:var(--H);left:calc(50% - var(--W)*.455);top:calc(var(--headY) - var(--H)*.4844);pointer-events:none}
+.stage img{position:absolute;max-width:none}
+/* the background (with him painted out) drifts one way and he drifts the other */
+.stage.bg,.stage.fg{transform-origin:45.5% 60%}
+.stage.bg{z-index:0;transform:translate(calc(var(--mx)*-10px),calc(var(--my)*-6px)) scale(1.04)}
+.stage.bg img{inset:0;width:100%;height:100%}
+.stage.fg{z-index:2;transform:translate(calc(var(--mx)*14px),calc(var(--my)*5px)) scale(1.04)}
+.stage.fg img{left:35.352%;top:48.193%;width:20.898%;height:38.965%}
+.stage.hand{z-index:5}
+.photohero h1{margin:0;font-family:InterHero,Inter,"Helvetica Neue",Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:1}
+.photohero .w{position:absolute;left:0;right:0;margin:auto;width:max-content;white-space:nowrap;font-size:var(--fs);transform:perspective(900px) translate(calc(var(--mx)*var(--shift)),calc(var(--my)*8px)) rotateY(calc(var(--mx)*5deg)) rotateX(calc(var(--my)*-4deg))}
+.photohero .w i{display:inline-block;font-style:normal;will-change:transform;transition:translate .45s cubic-bezier(.3,1.9,.5,1),rotate .45s cubic-bezier(.3,1.9,.5,1),scale .45s cubic-bezier(.3,1.9,.5,1)}
+.photohero .w i.hit{translate:0 -.09em;scale:1.06;rotate:var(--tilt)}
+.photohero .w1{--shift:-6px;top:var(--a);z-index:1}
+.photohero .w2{--shift:22px;top:var(--b);z-index:4;font-size:var(--fs2)}
+.shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(#0006,#0000 64px),linear-gradient(#0000 68%,#000b)}
+.who{position:absolute;z-index:6;left:32px;bottom:calc(100% - var(--b) - 12px);width:250px;margin:0;font-weight:500;line-height:1.4;text-shadow:0 1px 8px #000b}
+.cv,.cue{position:absolute;z-index:6;bottom:12px;padding:8px 4px;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;text-shadow:0 1px 8px #000d}
+.cv{left:28px;text-decoration:underline;text-underline-offset:4px}
+.cue{right:28px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.cue svg{width:14px;height:17px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+:root[data-theme=dark] .stage.bg img{filter:brightness(.72) saturate(.9)}
+@media(max-aspect-ratio:1/1){
+ .photohero{--H:154vh;--headY:23vh;--fs:26.8vw;--fs2:18.6vw;--a:15vh;--b:60.5vh}
+ .stage.hand{display:none}
+ .who{left:20px;width:300px;bottom:62px;font-size:15px}
+ .cv{left:16px}.cue{right:12px}
+}
+/* header floats on the photo until you scroll past it */
+header{transition:background-color .25s,border-color .25s}
+.onhero header{background:none;border-color:transparent;backdrop-filter:none}
+.onhero header nav a,.onhero header nav button{color:#fff;text-shadow:0 1px 6px #0009}
+.onhero header nav button{background:#0003;border-color:#fff6}
+.onhero header .navpill{background:#fff3}
+.booting .photohero h1{visibility:hidden}
+.intro .iname.hero{width:auto;text-align:left;white-space:nowrap;font-family:InterHero,Inter,Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:1;color:#fff}
+.intro .iname.hero i{display:inline-block;font-style:normal}
+.intro .iname.hero.second{z-index:1}
+.intro.open.photo .ipage{background:#14210f}
+.intro.open.photo .iscreen{background:#14210f}

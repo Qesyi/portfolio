@@ -21,21 +21,25 @@ function boot(covered){const{o,later,painted}=start();word(o,label(root.dataset.
  document.readyState==='loading'?addEventListener('DOMContentLoaded',ready,{once:true}):ready();
  later(()=>done(),4000)}
 function laptop(){const{o,later,painted,hide}=start();o.classList.add('open');
- const page=el('ipage',o),mac=el('imac',o),lid=el('ilid',mac),screen=el('iscreen',lid);el('ibase',mac);const name=el('iname',o,'Ameer Aqasyah.');
+ const page=el('ipage',o),mac=el('imac',o),lid=el('ilid',mac),screen=el('iscreen',lid);el('ibase',mac);
+ o.classList.add('photo');
  painted(()=>{
  lid.animate([{transform:'rotateX(-88deg)'},{transform:'rotateX(0deg)'}],{duration:1300,delay:400,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
  screen.animate([{opacity:0},{opacity:1}],{duration:450,delay:1500,fill:'both'});
- /* where the name sits while it is still on the laptop screen */
- const small=()=>{const s=screen.getBoundingClientRect(),n=name.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(name);const t=r.getBoundingClientRect();
-  return{s,t:`translate(${s.left+s.width/2-n.left-n.width/2}px,${s.top+s.height/2-n.top-n.height/2}px) scale(${Math.min(1,s.width*.82/t.width)})`}};
- name.style.opacity=0;
- later(()=>{const a=small();name.style.transform=a.t;name.style.opacity=1;name.animate([{opacity:0},{opacity:1}],{duration:500})},1700);
- const zoom=()=>{const h=document.querySelector('#main h1');if(!h)return later(zoom,60);
+ let parts=null;
+ /* copies of the two hero words, shrunk and stacked on the laptop screen */
+ const build=()=>{const words=[...document.querySelectorAll('.photohero .w')],h=document.querySelector('.photohero h1');if(!words.length)return null;
   scrollTo({top:0,behavior:'instant'});hide(h);
-  const c=getComputedStyle(h),r=h.getBoundingClientRect();
-  Object.assign(name.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',font:c.font,letterSpacing:c.letterSpacing,transform:'none'});
-  const a=small(),s=a.s,ease={duration:1200,easing:'cubic-bezier(.65,0,.25,1)',fill:'both'};
-  name.animate([{transform:a.t},{transform:'none'}],ease);
+  const rects=words.map(e=>e.getBoundingClientRect()),nodes=words.map((e,i)=>{const r=rects[i],n=el('iname hero'+(i?' second':''),o);n.innerHTML=e.innerHTML;
+   Object.assign(n.style,{left:r.left+'px',top:r.top+'px',fontSize:getComputedStyle(e).fontSize,opacity:0});return n});
+  /* measured again at zoom time: the lid may still have been opening the first time */
+  const place=()=>{const s=screen.getBoundingClientRect(),k=s.width*.72/Math.max(...rects.map(r=>r.width));
+   return{s,words:nodes.map((n,i)=>{const r=rects[i],t=`translate(${s.left+s.width/2-r.left-r.width/2}px,${s.top+s.height*(i?.66:.36)-r.top-r.height/2}px) scale(${k})`;n.style.transform=t;n.style.opacity=1;return{n,t}})}};
+  return{nodes,place}};
+ later(()=>{parts=build();parts&&parts.place().words.forEach(({n})=>n.animate([{opacity:0},{opacity:1}],{duration:500}))},1750);
+ const zoom=()=>{if(!parts){parts=build();if(!parts)return later(zoom,60)}
+  const at=parts.place(),s=at.s,ease={duration:1200,easing:'cubic-bezier(.65,0,.25,1)',fill:'both'};
+  at.words.forEach(({n,t})=>n.animate([{transform:t},{transform:'none'}],ease));
   page.animate([{opacity:1,clipPath:`inset(${s.top}px ${innerWidth-s.right}px ${innerHeight-s.bottom}px ${s.left}px round 6px)`},{opacity:1,clipPath:'inset(0px 0px 0px 0px round 0px)'}],ease);
   const m=mac.getBoundingClientRect();mac.style.transformOrigin=`${s.left+s.width/2-m.left}px ${s.top+s.height/2-m.top}px`;
   mac.animate([{transform:'none'},{transform:`scale(${Math.max(innerWidth/s.width,innerHeight/s.height)*1.1})`}],ease);
