@@ -4,12 +4,13 @@ const get=k=>{try{return sessionStorage[k]}catch{}},set=(k,v)=>{try{v===null?ses
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!root.animate)return;
 let done=null;
 const el=(cls,parent,text)=>{const d=document.createElement('div');d.className=cls;if(text)d.textContent=text;parent.append(d);return d};
-function start(){const o=el('intro',root);o.setAttribute('aria-hidden','true');root.classList.add('booting');const timers=[];let h1=null;
- done=()=>{timers.forEach(clearTimeout);if(h1)h1.style.visibility='';o.remove();root.classList.remove('booting');removeEventListener('keydown',done);done=null};
+function start(){const o=el('intro',root);o.setAttribute('aria-hidden','true');root.classList.add('booting');const timers=[],undo=[];
+ done=()=>{timers.forEach(clearTimeout);undo.forEach(f=>f());o.remove();root.classList.remove('booting');removeEventListener('keydown',done);done=null};
  o.addEventListener('pointerdown',()=>done&&done());addEventListener('keydown',done);
+ o.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
  const later=(f,ms)=>timers.push(setTimeout(()=>{try{f()}catch{done&&done()}},ms));
  const painted=f=>requestAnimationFrame(()=>requestAnimationFrame(()=>o.isConnected&&f()));
- return{o,later,painted,hide:e=>{h1=e;e.style.visibility='hidden'}}}
+ return{o,later,painted,undo}}
 const word=(o,text,write)=>{o.classList.add('boot');const w=el('word',o,text);if(write)w.animate([{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% -5% -20% 0)'}],{duration:320,easing:'ease-out',fill:'both'})};
 const slide=(o,from,to,duration)=>o.animate([{transform:from},{transform:to}],{duration,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'});
 const names={'':'Home','index.html':'Home','about.html':'About','chat.html':'BorakApaNi?!','hands.html':'Hands of Doom','nomster.html':'Nomster','recipes.html':'Есть Что Есть'};
@@ -20,32 +21,36 @@ function boot(covered){const{o,later,painted}=start();word(o,label(root.dataset.
  const ready=()=>painted(()=>later(lift,covered?140:420));
  document.readyState==='loading'?addEventListener('DOMContentLoaded',ready,{once:true}):ready();
  later(()=>done(),4000)}
-function laptop(){const{o,later,painted,hide}=start();o.classList.add('open');
- const page=el('ipage',o),mac=el('imac',o),lid=el('ilid',mac),screen=el('iscreen',lid);el('ibase',mac);
- o.classList.add('photo');
- painted(()=>{
- lid.animate([{transform:'rotateX(-88deg)'},{transform:'rotateX(0deg)'}],{duration:1300,delay:400,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
- screen.animate([{opacity:0},{opacity:1}],{duration:450,delay:1500,fill:'both'});
- let parts=null;
- /* copies of the two hero words, shrunk and stacked on the laptop screen */
- const build=()=>{const words=[...document.querySelectorAll('.photohero .w')],h=document.querySelector('.photohero h1');if(!words.length)return null;
-  scrollTo({top:0,behavior:'instant'});hide(h);
-  const rects=words.map(e=>e.getBoundingClientRect()),nodes=words.map((e,i)=>{const r=rects[i],n=el('iname hero'+(i?' second':''),o);n.innerHTML=e.innerHTML;
-   Object.assign(n.style,{left:r.left+'px',top:r.top+'px',fontSize:getComputedStyle(e).fontSize,opacity:0});return n});
-  /* measured again at zoom time: the lid may still have been opening the first time */
-  const place=()=>{const s=screen.getBoundingClientRect(),k=s.width*.72/Math.max(...rects.map(r=>r.width));
-   return{s,words:nodes.map((n,i)=>{const r=rects[i],t=`translate(${s.left+s.width/2-r.left-r.width/2}px,${s.top+s.height*(i?.66:.36)-r.top-r.height/2}px) scale(${k})`;n.style.transform=t;n.style.opacity=1;return{n,t}})}};
-  return{nodes,place}};
- later(()=>{parts=build();parts&&parts.place().words.forEach(({n})=>n.animate([{opacity:0},{opacity:1}],{duration:500}))},1750);
- const zoom=()=>{if(!parts){parts=build();if(!parts)return later(zoom,60)}
-  const at=parts.place(),s=at.s,ease={duration:1200,easing:'cubic-bezier(.65,0,.25,1)',fill:'both'};
-  at.words.forEach(({n,t})=>n.animate([{transform:t},{transform:'none'}],ease));
-  page.animate([{opacity:1,clipPath:`inset(${s.top}px ${innerWidth-s.right}px ${innerHeight-s.bottom}px ${s.left}px round 6px)`},{opacity:1,clipPath:'inset(0px 0px 0px 0px round 0px)'}],ease);
-  const m=mac.getBoundingClientRect();mac.style.transformOrigin=`${s.left+s.width/2-m.left}px ${s.top+s.height/2-m.top}px`;
-  mac.animate([{transform:'none'},{transform:`scale(${Math.max(innerWidth/s.width,innerHeight/s.height)*1.1})`}],ease);
-  later(()=>{o.style.background='transparent';mac.remove();page.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'})},1200);
-  later(()=>done(),1660)};
- later(zoom,2300);later(()=>done&&done(),8000)})}
+/* The laptop screen is a window onto the real hero, shrunk to fit. Zooming widens the window and grows
+   the hero back to full size together, so nothing is swapped at the end. */
+function laptop(){const{o,later,painted,undo}=start();o.classList.add('open');
+ const panels=[0,1,2,3].map(()=>el('ipanel',o)),shutter=el('ishutter',o),mac=el('imac',o),lid=el('ilid',mac),screen=el('iscreen',lid);el('ibase',mac);
+ const play=()=>painted(()=>{
+  const hero=document.querySelector('.photohero');if(!hero)return done();
+  scrollTo({top:0,behavior:'instant'});
+  const W=o.clientWidth,H=o.clientHeight,s=screen.getBoundingClientRect(),m=mac.getBoundingClientRect(),h=hero.getBoundingClientRect();
+  const k=Math.max(s.width/h.width,s.height/h.height),/* a phone screen is tall and the laptop's is wide, so frame "AMEER" and the face there */
+   focus=H>W?.32:.5,
+   mini=`translate(${s.left+s.width/2-h.left-h.width/2}px,${s.top+s.height/2-h.top-h.height/2-k*(focus-.5)*h.height}px) scale(${k})`;
+  hero.style.transform=mini;undo.push(()=>hero.style.transform='');
+  const box=(d,x,y,w,t)=>Object.assign(d.style,{left:x+'px',top:y+'px',width:w+'px',height:t+'px'});
+  /* four black panels around the window, plus a shutter over it until the lid is open */
+  box(panels[0],-1,s.top-H-1,W+2,H+1);box(panels[1],-1,s.bottom,W+2,H+1);box(panels[2],s.left-W-1,-1,W+1,H+2);box(panels[3],s.right,-1,W+1,H+2);
+  box(shutter,s.left-1,s.top-1,s.width+2,s.height+2);o.style.background='transparent';mac.style.visibility='visible';
+  lid.animate([{transform:'rotateX(-88deg)'},{transform:'rotateX(0deg)'}],{duration:1300,delay:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
+  [shutter,screen].forEach(d=>d.animate([{backgroundColor:'#000'},{backgroundColor:'rgba(0,0,0,0)'}],{duration:500,delay:1500,fill:'both'}));
+  later(()=>{const ease={duration:1300,easing:'cubic-bezier(.65,0,.25,1)',fill:'both'};
+   const grow=hero.animate([{transform:mini},{transform:'none'}],ease);undo.push(()=>grow.cancel());
+   [`0,${-s.top}px`,`0,${H-s.bottom}px`,`${-s.left}px,0`,`${W-s.right}px,0`].forEach((to,i)=>panels[i].animate([{transform:'translate(0,0)'},{transform:`translate(${to})`}],ease));
+   const sx=W/s.width,sy=H/s.height;mac.style.transformOrigin='0 0';
+   mac.animate([{transform:'translate(0px,0px) scale(1,1)'},{transform:`translate(${-(m.left+sx*(s.left-m.left))}px,${-(m.top+sy*(s.top-m.top))}px) scale(${sx},${sy})`}],ease);
+   later(()=>done(),1340)},2500);
+  later(()=>done&&done(),7000)});
+ /* wait for the photo and font, so nothing pops in or stutters mid-animation */
+ const ready=()=>{const wait=[...document.querySelectorAll('.photohero img')].map(i=>i.decode().catch(()=>{}));if(document.fonts)wait.push(document.fonts.ready);
+  Promise.race([Promise.all(wait),new Promise(r=>setTimeout(r,2500))]).then(()=>o.isConnected&&play())};
+ document.readyState==='loading'?addEventListener('DOMContentLoaded',ready,{once:true}):ready();
+ later(()=>done&&done(),10000)}
 
 const fade=()=>root.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
 function run(){if(done)done();

@@ -11,14 +11,14 @@ addEventListener('scroll',scroll,{passive:true});addEventListener('resize',()=>{
 if(!still){let ax=0,ay=0,x=0,y=0,raf=0;
  const step=()=>{x+=(ax-x)*.08;y+=(ay-y)*.08;hero.style.setProperty('--mx',x.toFixed(4));hero.style.setProperty('--my',y.toFixed(4));
   raf=Math.abs(ax-x)+Math.abs(ay-y)>.001?requestAnimationFrame(step):0};
- const aim=(cx,cy)=>{ax=cx/innerWidth*2-1;ay=cy/innerHeight*2-1;raf||=requestAnimationFrame(step)},rest=()=>{ax=ay=0;raf||=requestAnimationFrame(step)};
+ const aim=(cx,cy)=>{if(root.classList.contains('booting'))return;ax=cx/innerWidth*2-1;ay=cy/innerHeight*2-1;raf||=requestAnimationFrame(step)},rest=()=>{ax=ay=0;raf||=requestAnimationFrame(step)};
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&scrollY<hero.offsetHeight)aim(e.clientX,e.clientY)},{passive:true});
  /* touch events keep coming while the page scrolls, pointer events don't */
  hero.addEventListener('touchmove',e=>aim(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
  hero.addEventListener('touchend',rest,{passive:true});hero.addEventListener('touchcancel',rest,{passive:true});
  root.addEventListener('mouseleave',rest)}
 /* each letter hops on its own when the mouse or finger is on it */
-if(!still){const hit=(x,y)=>letters.forEach(l=>{const w=l.parentElement.getBoundingClientRect(),
+if(!still){const hit=(x,y)=>!root.classList.contains('booting')&&letters.forEach(l=>{const w=l.parentElement.getBoundingClientRect(),
   /* measured from the letter's resting place, so a lifted letter doesn't flicker */
   left=w.left+l.offsetLeft,top=w.top+l.offsetTop,on=x>=left&&x<left+l.offsetWidth&&y>=top+l.offsetHeight*.1&&y<top+l.offsetHeight*.9;
   if(on&&!l.classList.contains('hit'))l.style.setProperty('--tilt',((x-left)/l.offsetWidth<.5?9:-9)+'deg');l.classList.toggle('hit',on)});
