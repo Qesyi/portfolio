@@ -279,5 +279,4 @@ header{transition:background-color .25s,border-color .25s}
 .intro .iname.hero{width:auto;text-align:left;white-space:nowrap;font-family:InterHero,Inter,Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:1;color:#fff}
 .intro .iname.hero i{display:inline-block;font-style:normal}
 .intro .iname.hero.second{z-index:1}
-.intro.open.photo .ipage{background:#14210f}
-.intro.open.photo .iscreen{background:#14210f}
+.intro.open.photo .ipage,.intro.open.photo .iscreen{background:linear-gradient(#0006,#0006),url(../img/hero-bg.jpg) center 55%/cover #0a0a0c}
