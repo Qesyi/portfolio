@@ -231,10 +231,20 @@ header{view-transition-name:top}
 .imac{position:relative;width:min(440px,78vw);perspective:1200px;visibility:hidden;will-change:transform}
 .ilid{aspect-ratio:16/10;border:13px solid #111;outline:2px solid #55555a;border-radius:16px 16px 0 0;transform-origin:50% 100%}
 .iscreen{width:100%;height:100%;background:#000}
+.boot-phone{position:relative;border:12px solid #111;outline:2px solid #55555a;border-radius:38px;visibility:hidden;will-change:transform}
+.boot-phone .iscreen{position:relative;overflow:hidden;border-radius:26px}
+.boot-island{position:absolute;top:7px;left:50%;width:56px;height:16px;translate:-50%;border-radius:9px;background:#000;z-index:1}
+.boot-lock{position:absolute;inset:0;overflow:hidden;background:#10151c;color:#fff;text-align:center}
+.boot-bg{position:absolute;inset:-20px;background:linear-gradient(#0007,#0007),url(../img/hero-bg.jpg) center/cover;filter:blur(7px)}
+.boot-day,.boot-time,.boot-hint{position:absolute;left:0;right:0}
+.boot-day{top:13%;font-size:12px;font-weight:600}
+.boot-time{top:18%;font-size:54px;font-weight:200;line-height:1.1;font-variant-numeric:tabular-nums}
+.boot-hint{bottom:18px;font-size:11px;font-weight:600}
+.boot-hint::after{content:"";position:absolute;left:50%;bottom:-10px;width:70px;height:4px;translate:-50%;border-radius:2px;background:#fff}
 .ibase{height:14px;margin:0 -7%;border-radius:2px 2px 14px 14px;background:linear-gradient(#c7c7cc,#6e6e73)}
 .booting header,.booting .proj{view-transition-name:none}
 .intro{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
-[data-theme=dark] .ilid{box-shadow:0 0 60px #409cff59}
+[data-theme=dark] .ilid,[data-theme=dark] .boot-phone{box-shadow:0 0 60px #409cff59}
 /* photo hero */
 @font-face{font-family:InterHero;font-weight:900;font-display:swap;src:url(inter-900.woff2) format("woff2")}
 .photohero{--H:max(147vw,145vh);--W:calc(var(--H)*.75);--headY:21vh;--fs:min(25vw,36vh);--fs2:calc(var(--fs)*.87);--a:max(6vh,calc(58px - var(--fs)*.1));--b:63vh;--mx:0;--my:0;
